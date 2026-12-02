@@ -1,0 +1,314 @@
+import React, { useEffect } from "react";
+
+const groups = [
+  {
+    title: "Core Foundations",
+    icon: "fas fa-layer-group",
+    skills: [
+      { name: "HTML", icon: "fab fa-html5", color: "#E34F26" },
+      { name: "CSS", icon: "fab fa-css3-alt", color: "#1572B6" },
+      { name: "JavaScript", icon: "fab fa-js", color: "#F7DF1E" },
+      { name: "Responsive Design", icon: "fas fa-mobile-alt", color: "var(--text-main)" },
+      { name: "C++", icon: "fas fa-code", color: "#0a8aed" },
+    ],
+  },
+  {
+    title: "Frameworks & UI",
+    icon: "fas fa-cubes",
+    skills: [
+      { name: "React.JS", icon: "fab fa-react", color: "#61DAFB" },
+      { name: "Tailwind CSS", icon: "fas fa-wind", color: "#06B6D4" },
+      { name: "Bootstrap", icon: "fab fa-bootstrap", color: "#7952B3" },
+    ],
+  },
+  {
+    title: "State & Data",
+    icon: "fas fa-database",
+    skills: [
+      { name: "Redux", icon: "fa-solid fa-cubes", color: "#764ABC" },
+      { name: "Zustand", icon: "fas fa-cog", color: "var(--text-main)" },
+      { name: "Axios", icon: "fa-solid fa-arrow-up-short-wide", color: "#11c4f5" },
+      { name: "Zod", icon: "fa-solid fa-shield-halved", color: "#f43f5e" },
+    ],
+  },
+  {
+    title: "Tools & Deployment",
+    icon: "fas fa-screwdriver-wrench",
+    skills: [
+      { name: "Git", icon: "fab fa-git-alt", color: "#F05032" },
+      { name: "GitHub", icon: "fab fa-github", color: "var(--text-main)" },
+      { name: "Vite", icon: "fas fa-bolt", color: "#646cff" },
+      { name: "NPM", icon: "fa-brands fa-npm", color: "#CB3837" },
+      { name: "Netlify", icon: "fa-solid fa-cloud-arrow-up", color: "#00C7B7" },
+      { name: "Figma", icon: "fab fa-figma", color: "#F24E1E" },
+    ],
+  },
+];
+
+const Skills = () => {
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    document
+      .querySelectorAll(".skills-section .sk-reveal")
+      .forEach((el) => observer.observe(el));
+
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <>
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap');
+
+        .skills-section {
+          --sk-card: #ffffff;
+          --sk-border: #e5e7eb;
+          --text-main: #1e293b;
+          --text-sub: #64748b;
+          --chip-bg: #f8fafc;
+          --chip-border: #e2e8f0;
+          --chip-solid: #ffffff;
+          --border-glow: rgba(0, 0, 0, 0.25);
+          --accent: #7c3aed;
+          padding: 6rem 2rem;
+          width: 100%;
+          box-sizing: border-box;
+          font-family: 'DM Sans', sans-serif;
+        }
+
+        body.dark-mode .skills-section {
+          --sk-card: rgba(30, 41, 59, 0.35);
+          --sk-border: rgba(255, 255, 255, 0.12);
+          --text-main: #f1f5f9;
+          --text-sub: #94a3b8;
+          --chip-bg: rgba(255, 255, 255, 0.04);
+          --chip-border: rgba(255, 255, 255, 0.1);
+          --chip-solid: #0d1020;
+          --border-glow: #ffffffaa;
+          --accent: #a78bfa;
+        }
+
+        .skills-header {
+          text-align: center;
+          margin-bottom: 3rem;
+        }
+
+        .skills-badge {
+          display: inline-block;
+          color: #8b5cf6;
+          font-size: 0.95rem;
+          font-weight: 800;
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+          margin: 0;
+        }
+
+        .skills-title {
+          font-family: 'Syne', sans-serif;
+          font-size: 2.6rem;
+          font-weight: 800;
+          color: #0f7dec;
+          margin: 0.3rem 0 0;
+        }
+
+        .skills-groups {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 24px;
+          max-width: 1000px;
+          margin: 0 auto;
+        }
+
+        .sk-group {
+          background: var(--sk-card);
+          border: 1px solid var(--sk-border);
+          border-radius: 16px;
+          padding: 1.6rem 1.6rem 1.8rem;
+          box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+          -webkit-backdrop-filter: blur(10px);
+          backdrop-filter: blur(10px);
+          transition: box-shadow 0.35s ease, border-color 0.35s ease, translate 0.35s ease;
+        }
+
+        .sk-group:hover {
+          translate: 0 -6px;
+          border-color: rgba(124, 58, 237, 0.4);
+          box-shadow: 0 20px 36px -14px rgba(124, 58, 237, 0.35);
+        }
+
+        .sk-group-head {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          margin-bottom: 1.2rem;
+          padding-bottom: 1rem;
+          border-bottom: 1px solid var(--sk-border);
+        }
+
+        .sk-group-icon {
+          width: 40px;
+          height: 40px;
+          border-radius: 10px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          background: rgba(124, 58, 237, 0.1);
+          color: var(--accent);
+          font-size: 1.05rem;
+          flex-shrink: 0;
+        }
+
+        .sk-group-title {
+          font-family: 'Syne', sans-serif;
+          font-size: 1.15rem;
+          font-weight: 700;
+          color: var(--text-main);
+          margin: 0;
+        }
+
+        .sk-chips {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 10px;
+        }
+
+        @property --angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+        @keyframes rotateBorder { to { --angle: 360deg; } }
+
+        .sk-chip {
+          position: relative;
+          isolation: isolate;
+          display: inline-flex;
+          align-items: center;
+          gap: 9px;
+          padding: 10px 16px;
+          background: transparent;
+          border-radius: 12px;
+          color: var(--text-main);
+          font-size: 0.92rem;
+          font-weight: 600;
+          cursor: default;
+          transition: transform 0.25s ease;
+        }
+
+        /* الحدود المتحركة */
+        .sk-chip::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          border-radius: 12px;
+          background: conic-gradient(
+            from var(--angle),
+            var(--chip-border) 0%,
+            var(--chip-border) 55%,
+            var(--skill-color) 75%,
+            var(--border-glow) 85%,
+            var(--skill-color) 95%,
+            var(--chip-border) 100%
+          );
+          animation: rotateBorder 4s linear infinite;
+          z-index: -2;
+        }
+
+        .sk-chip::after {
+          content: '';
+          position: absolute;
+          inset: 1.5px;
+          border-radius: 10.5px;
+          background: var(--chip-solid);
+          z-index: -1;
+        }
+
+        .sk-chip i {
+          font-size: 1.15rem;
+          line-height: 1;
+          color: var(--skill-color);
+        }
+
+        .sk-chip:hover {
+          transform: translateY(-3px);
+        }
+
+        .sk-reveal {
+          opacity: 0;
+          transform: translateY(60px);
+          transition: opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+                      transform 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+                      translate 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                      box-shadow 0.35s ease,
+                      border-color 0.35s ease;
+        }
+
+        .sk-reveal.visible {
+          opacity: 1;
+          transform: translateY(0);
+        }
+
+        @media (max-width: 800px) {
+          .skills-groups { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+          .skills-section { padding: 4rem 1rem; }
+          .skills-title { font-size: 2.1rem; }
+          .sk-group { padding: 1.3rem 1.1rem 1.4rem; }
+          .sk-chip { padding: 7px 12px; font-size: 0.88rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .sk-reveal { opacity: 1; transform: none; transition: none; }
+        }
+      `}</style>
+
+      <section className="skills-section" id="Skill">
+        <div className="skills-header sk-reveal">
+          <p className="skills-badge">Skills</p>
+          <h2 className="skills-title">My Skills</h2>
+        </div>
+
+        <div className="skills-groups">
+          {groups.map((g, i) => (
+            <div
+              key={g.title}
+              className="sk-group sk-reveal"
+              style={{ transitionDelay: `${(i % 2) * 0.1}s` }}
+            >
+              <div className="sk-group-head">
+                <span className="sk-group-icon">
+                  <i className={g.icon}></i>
+                </span>
+                <h3 className="sk-group-title">{g.title}</h3>
+              </div>
+
+              <div className="sk-chips">
+                {g.skills.map((s) => (
+                  <span
+                    key={s.name}
+                    className="sk-chip"
+                    style={{ "--skill-color": s.color }}
+                  >
+                    <i className={s.icon}></i>
+                    {s.name}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    </>
+  );
+};
+
+export default Skills;
