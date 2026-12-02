@@ -92,7 +92,7 @@ const Arcade = () => {
                     })}
                 </section>
 
-                <p className="arcade-tagline">Less scrolling, more playing.</p>
+                <p className="arcade-tagline">A little fun between lines of code.</p>
             </div>
         </main>
     );
