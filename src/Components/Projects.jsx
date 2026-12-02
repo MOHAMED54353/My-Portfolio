@@ -3,11 +3,11 @@ import { createPortal } from "react-dom";
 import { FiEye, FiGithub, FiX, FiTag, FiCheckCircle, FiClock, FiActivity } from "react-icons/fi";
 import "../css/Projects.css";
 
-
 const projects = [
     {
         title: "Fixora AI",
         status: "completed",
+        categories: ["react"],
         desc: "An AI-powered car maintenance platform that simplifies vehicle servicing through intelligent issue diagnosis, online service booking, and technician coordination. Built with React, featuring role-based experiences for customers, technicians, and administrators, API integration, authentication, booking management, and a complete service workflow. Developed the frontend as part of a collaborative graduation project with a dedicated backend team.",
         tech: [
             "SaaS",
@@ -30,6 +30,7 @@ const projects = [
     {
         title: "ATHAR® — Premium Fashion",
         status: "completed",
+        categories: ["react", "freelance"],
         desc: "A premium fashion e-commerce experience built around a distinctive visual identity and immersive digital storytelling. Combines sophisticated product presentation, refined layouts, smooth animations, and responsive interactions to create an engaging brand experience across devices. Designed to bring modern fashion aesthetics into an elegant, interactive web interface.",
         tech: [
             "E-commerce",
@@ -50,6 +51,7 @@ const projects = [
     {
         title: "Elmatgar — E-Commerce",
         status: "in-progress",
+        categories: ["react"],
         desc: "An interactive e-commerce application that enables users to explore products, view product information, and manage their shopping cart. Built with React and JavaScript, using JSON Server as a mock backend to simulate API requests and data operations during development.",
         tech: [
             "E-commerce",
@@ -67,6 +69,7 @@ const projects = [
     {
         title: "Wasel — Shipment Tracking",
         status: "completed",
+        categories: ["react"],
         desc: "A React-based shipment tracking application designed to give users a clear view of their delivery information and shipment status. Focuses on organizing tracking details into an intuitive interface, with reusable components and a responsive layout for a consistent experience across devices.",
         tech: [
             "React.Js",
@@ -83,7 +86,8 @@ const projects = [
     },
     {
         title: "Review — Blog Website",
-        status: "in-progress",
+        status: "completed",
+        categories: ["personal"],
         desc: "A modern, responsive blog website for UX design and digital culture, built around a bold neo-brutalist visual identity. Features a hero section, a latest articles feed with category tags and post details, a sticky trending and categories sidebar, author profile cards with social links, and a community section with testimonials. Built entirely with HTML and CSS, with a focus on strong typography, thick borders, hard shadows, interactive hover effects, and a clean, responsive layout.",
         tech: [
             "HTML5",
@@ -101,6 +105,7 @@ const projects = [
     {
         title: "PlantiCa — Plant Store",
         status: "in-progress",
+        categories: ["react", "personal"],
         desc: "A React-based plant shopping experience that brings plant discovery and online product browsing into one interface. Designed to showcase plants and related offerings through reusable UI components and responsive layouts. Currently focused on the frontend, with backend integration planned for a future stage.",
         tech: [
             "E-commerce",
@@ -117,6 +122,7 @@ const projects = [
     {
         title: "Qatma — Egyptian Home Kitchen",
         status: "completed",
+        categories: ["personal"],
         desc: "A responsive website for an Egyptian home kitchen, designed to introduce the brand, showcase its food offerings, and create a welcoming online presence. Built with semantic HTML and custom CSS, with a focus on visual consistency, clear content hierarchy, and an accessible browsing experience.",
         tech: [
             "HTML5",
@@ -130,6 +136,7 @@ const projects = [
     {
         title: "Al Ahly — Interactive Fan Website",
         status: "completed",
+        categories: ["personal"],
         desc: "A React-based fan website inspired by Al Ahly SC, combining football-themed visuals, interactive UI elements, and frontend animations into an engaging digital experience. Created as a personal project to explore creative interface development, animation techniques, and the presentation of a football club's identity through the web.",
         tech: [
             "React.Js",
@@ -146,6 +153,7 @@ const projects = [
     {
         title: "El-Nasser — Medical Laboratory",
         status: "completed",
+        categories: ["freelance"],
         desc: "A website for a medical laboratory, built to present laboratory services and essential information through a clear, organized interface. Developed using HTML and CSS, with an emphasis on readable content, structured layouts, and straightforward navigation to help visitors find relevant information.",
         tech: [
             "HTML5",
@@ -159,6 +167,7 @@ const projects = [
     {
         title: "Autocare — Automotive Landing Page",
         status: "in-progress",
+        categories: ["personal"],
         desc: "A landing page for an automotive care business, designed to present car maintenance services and establish a clear online brand presence. Built with HTML and CSS, focusing on structured content, service presentation, and a clean visual layout.",
         tech: [
             "HTML5",
@@ -169,6 +178,13 @@ const projects = [
         link: "",
         github: "",
     },
+];
+
+const FILTERS = [
+    { key: "all", label: "All Projects" },
+    { key: "freelance", label: "Freelance Projects" },
+    { key: "react", label: "React Apps" },
+    { key: "personal", label: "Personal  & Experiments" },
 ];
 
 const MAX_CARD_TAGS = 3;
@@ -224,6 +240,10 @@ const ModalButton = ({ href, primary, icon, children, disabledText }) =>
 const Projects = () => {
     const [selected, setSelected] = useState(null);
     const [activeImg, setActiveImg] = useState(0);
+    const [filter, setFilter] = useState("all");
+
+    const visibleProjects =
+        filter === "all" ? projects : projects.filter((p) => p.categories.includes(filter));
 
     const openDetails = (p) => {
         setActiveImg(0);
@@ -243,10 +263,10 @@ const Projects = () => {
             { threshold: 0.1 }
         );
         document
-            .querySelectorAll(".projects-section .animate-on-scroll")
+            .querySelectorAll(".projects-section .animate-on-scroll:not(.visible)")
             .forEach((el) => observer.observe(el));
         return () => observer.disconnect();
-    }, []);
+    }, [filter]);
 
     useEffect(() => {
         if (!selected) return;
@@ -273,8 +293,27 @@ const Projects = () => {
                 <h2>Featured Work</h2>
             </div>
 
+            <ul
+                className="nav nav-pills justify-content-center flex-wrap gap-2 projects-filters"
+                role="tablist"
+            >
+                {FILTERS.map((f) => (
+                    <li className="nav-item" key={f.key} role="presentation">
+                        <button
+                            type="button"
+                            role="tab"
+                            aria-selected={filter === f.key}
+                            className={`nav-link${filter === f.key ? " active" : ""}`}
+                            onClick={() => setFilter(f.key)}
+                        >
+                            {f.label}
+                        </button>
+                    </li>
+                ))}
+            </ul>
+
             <div className="projects-grid">
-                {projects.map((p, i) => (
+                {visibleProjects.map((p, i) => (
                     <article
                         key={p.title}
                         className="project-card animate-on-scroll"

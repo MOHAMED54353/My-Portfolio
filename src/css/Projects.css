@@ -545,6 +545,87 @@ body.dark-mode .status-badge.in-progress {
     display: block;
 }
 
+/* ===== Filters ===== */
+.projects-section .projects-filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 0 0 2.5rem;
+    padding: 0;
+}
+
+.projects-section .projects-filters .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border: 1px solid #e5e7eb;
+    border-radius: 999px;
+    background: #fff;
+    color: #374151;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    transition: all 0.25s ease;
+}
+
+.projects-section .projects-filters .nav-link:hover {
+    border-color: #7c3aed;
+    color: #7c3aed;
+    transform: translateY(-2px);
+}
+
+.projects-section .projects-filters .nav-link.active {
+    background: linear-gradient(135deg, #7c3aed, #8b5cf6);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 10px 20px -8px rgba(124, 58, 237, 0.65);
+}
+
+.projects-section .projects-filters .filter-count {
+    min-width: 24px;
+    padding: 4px 8px;
+    background: rgba(124, 58, 237, 0.12);
+    color: #7c3aed;
+    font-size: 0.75rem;
+    font-weight: 800;
+}
+
+.projects-section .projects-filters .nav-link.active .filter-count {
+    background: rgba(255, 255, 255, 0.25);
+    color: #fff;
+}
+
+/* Dark mode */
+body.dark-mode .projects-section .projects-filters .nav-link:not(.active) {
+    background: rgba(30, 41, 59, 0.4);
+    border-color: rgba(255, 255, 255, 0.15);
+    color: #cbd5e1;
+}
+
+body.dark-mode .projects-section .projects-filters .nav-link:not(.active):hover {
+    border-color: #a78bfa;
+    color: #a78bfa;
+}
+
+body.dark-mode .projects-section .projects-filters .nav-link:not(.active) .filter-count {
+    background: rgba(167, 139, 250, 0.15);
+    color: #a78bfa;
+}
+
+@media (max-width: 768px) {
+    .projects-section .projects-filters {
+        gap: 8px;
+    }
+
+    .projects-section .projects-filters .nav-link {
+        padding: 8px 14px;
+        font-size: 0.85rem;
+    }
+}
+
 @media (max-width: 1000px) {
     .pj-grid {
         grid-template-columns: 1fr;
