@@ -154,7 +154,7 @@ const projects = [
         title: "El-Nasser — Medical Laboratory",
         status: "completed",
         categories: ["freelance"],
-        desc: "A website for a medical laboratory, built to present laboratory services and essential information through a clear, organized interface. Developed using HTML and CSS, with an emphasis on readable content, structured layouts, and straightforward navigation to help visitors find relevant information.",
+        desc: "A freelance project delivered for a real medical laboratory and deployed in production, actively attracting new customers and strengthening its online presence. A marketing-focused website showcasing the lab's services, information, and location. Features an online test booking system that generates pre-filled WhatsApp messages for direct communication with the lab, alongside test inquiries and contact options. Focused on clear content, structured layouts, and intuitive navigation.",
         tech: [
             "HTML5",
             "CSS3"
