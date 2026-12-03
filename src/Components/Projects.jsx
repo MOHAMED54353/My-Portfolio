@@ -157,7 +157,11 @@ const projects = [
         desc: "A freelance project delivered for a real medical laboratory and deployed in production, actively attracting new customers and strengthening its online presence. A marketing-focused website showcasing the lab's services, information, and location. Features an online test booking system that generates pre-filled WhatsApp messages for direct communication with the lab, alongside test inquiries and contact options. Focused on clear content, structured layouts, and intuitive navigation.",
         tech: [
             "HTML5",
-            "CSS3"
+            "CSS3",
+            "JavaScript",
+            "Responsive Design",
+            "WhatsApp",
+            "Vercel"
         ],
         img: "/elnasser.png",
         images: ["/elnasser.png", "/elnasser2.png", "/elnasser3.png", "/elnasser4.png",],
