@@ -6,6 +6,7 @@ import ProverbsGame from './Pages/ProverbsGame';
 import TicTacToe from "./Pages/TicTacToe";
 import JsonFormatter from "./Pages/JsonFormatter";
 import Books from "./Pages/Books";
+import Skill from "./Pages/skill"
 
 
 
@@ -14,9 +15,10 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Default />}>
-          <Route  index element={<Home />} />
+          <Route index element={<Home />} />
           <Route path="/arcade" element={<Arcade />} />
           <Route path="/arcade/proverbs" element={<ProverbsGame />} />
+          <Route path="skill" element={<Skill />} />
           <Route path="/arcade/tic-tac-toe" element={<TicTacToe />} />
           <Route path="/arcade/json-formatter" element={<JsonFormatter />} />
           <Route path="/books" element={<Books />} />
