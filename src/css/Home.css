@@ -5,6 +5,11 @@ body {
   font-family: cairo, sans-serif;
 }
 
+::selection {
+  background: #0285f7;
+  color: #fff;
+}
+
 .hero {
   margin: 0 auto;
   padding: 4rem 2rem;

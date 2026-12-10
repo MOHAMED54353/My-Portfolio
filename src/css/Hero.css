@@ -23,7 +23,6 @@
 
 body.dark-mode {
     --hd-bg: linear-gradient(90deg, #15002d 0%, #050008 50%, #15002d 100%);
-    ;
     --hd-glow-l: rgba(100, 80, 200, 0.20);
     --hd-glow-r: rgba(80, 60, 180, 0.16);
     --hd-glow-c: rgba(130, 90, 230, 0.13);
