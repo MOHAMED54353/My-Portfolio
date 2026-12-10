@@ -1,0 +1,105 @@
+.skills-section {
+    --accent: #2563eb;
+    --card: #ffffff;
+    --line: #e5e7eb;
+    --text: #1e293b;
+    --muted: #64748b;
+    color: var(--text);
+}
+
+body.dark-mode .skills-section {
+    --accent: #60a5fa;
+    --card: #111827;
+    --line: #263145;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+}
+
+.skills-label,
+.skill-icon {
+    color: var(--accent);
+}
+
+.skill-muted {
+    color: var(--muted);
+}
+
+/* Tabs */
+.btn.skill-tab {
+    --bs-btn-color: var(--muted);
+    --bs-btn-border-color: var(--line);
+    --bs-btn-hover-color: var(--accent);
+    --bs-btn-hover-border-color: var(--accent);
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: var(--accent);
+    --bs-btn-active-border-color: var(--accent);
+}
+
+/* Moving border */
+@property --angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+@keyframes rotateBorder {
+    to {
+        --angle: 360deg;
+    }
+}
+
+.skill-wrapper {
+    position: relative;
+    padding: 1.5px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--line);
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease, box-shadow 0.3s ease;
+}
+
+.skill-wrapper.in-view {
+    opacity: 1;
+    transform: none;
+}
+
+.skill-wrapper:hover {
+    box-shadow: 0 2px 10px rgba(37, 99, 235, 0.2);
+}
+
+.skill-wrapper::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: conic-gradient(from var(--angle),
+            transparent 75%,
+            var(--accent) 92%,
+            transparent 100%);
+    animation: rotateBorder 7s linear infinite;
+}
+
+/* Card */
+.card.skill-card {
+    --bs-card-bg: var(--card);
+    --bs-card-color: var(--text);
+    --bs-card-border-width: 0;
+    --bs-card-border-radius: 12.5px;
+}
+
+.skill-icon {
+    width: 52px;
+    height: 52px;
+    border: 1px solid var(--line);
+}
+
+.skill-badge {
+    color: var(--text);
+    border: 1px solid var(--line);
+}
+
+.progress.skill-progress {
+    --bs-progress-height: 8px;
+    --bs-progress-bg: var(--line);
+    --bs-progress-bar-bg: var(--accent);
+}

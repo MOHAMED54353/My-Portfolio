@@ -1,6 +1,5 @@
 import React, { useEffect } from "react";
 import Hero from "../Components/Hero";
-import Skill from "../Components/Skill";
 import Contact from "../Components/Contact";
 import About from "../Components/About";
 import Projects from "../Components/Projects";
@@ -114,7 +113,6 @@ const Home = () => {
         </div>
       </section>
       <About />
-      <Skill />
       <Technical />
       <Projects />
       <Marquee />
