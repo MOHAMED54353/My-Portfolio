@@ -43,23 +43,24 @@ body.dark-mode .navbar:hover {
   font-size: 0.95rem;
   font-weight: 500;
   color: #0f0a1e;
+  transition: color 0.3s ease;
 }
 
 .navbar .nav-link::before {
   content: "";
   position: absolute;
-  inset: auto 0 -6px;
+  right: 0;
+  bottom: -6px;
+  left: 0;
   height: 3px;
   border-radius: 3px;
-  background: #eb0808d5;
+  background-color: #0285f7;
   transform: scaleX(0);
   transition: transform 0.3s ease;
 }
 
 .navbar .nav-link:hover {
-  color: #ef0808;
-  background-color: rgba(255, 176, 176, 0.1);
-  border-radius: 8px;
+  color: #0285f7;
 }
 
 .navbar .nav-link:hover::before {
