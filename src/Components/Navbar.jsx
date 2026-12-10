@@ -1,8 +1,9 @@
 import React, { useState, useEffect, useRef } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import "../css/nav.css";
 
 const navLinks = [
-  { label: "Home", href: "/", icon: "fa-solid fa-house", isHome: true },
+  { label: "Home", href: "/", icon: "fa-solid fa-house" },
   { label: "About", href: "/#about", icon: "fa-regular fa-circle-user" },
   { label: "Skills", href: "/skill", icon: "fa-solid fa-border-all" },
   { label: "Projects", href: "/#projects", icon: "fa-regular fa-folder-open" },
@@ -14,6 +15,9 @@ const menuPages = [
   { label: "Reading Club", href: "/books", icon: "fa-solid fa-book" },
 ];
 
+const AppLink = ({ to, ...props }) =>
+  to.includes("#") ? <Link to={to} {...props} /> : <NavLink to={to} end={to === "/"} {...props} />;
+
 const Navbar = () => {
   const [darkMode, setDarkMode] = useState(() => {
     return localStorage.getItem("darkMode") === "true";
@@ -22,6 +26,7 @@ const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const lastScrollY = useRef(0);
   const menuRef = useRef(null);
+  const { pathname, hash, key } = useLocation();
 
   useEffect(() => {
     document.body.classList.toggle("dark-mode", darkMode);
@@ -29,9 +34,20 @@ const Navbar = () => {
   }, [darkMode]);
 
   useEffect(() => {
+    if (hash) {
+      document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "smooth" });
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }, [pathname, hash, key]);
+
+  useEffect(() => {
     const handleScroll = () => {
       const aboutSection = document.getElementById("about");
-      if (!aboutSection) return;
+      if (!aboutSection) {
+        setVisible(true);
+        return;
+      }
       const aboutTop = aboutSection.getBoundingClientRect().top + window.scrollY;
       const currentScrollY = window.scrollY;
       setVisible(currentScrollY < aboutTop || currentScrollY < lastScrollY.current);
@@ -63,19 +79,10 @@ const Navbar = () => {
     if (!visible) setMenuOpen(false);
   }, [visible]);
 
-  const handleHomeClick = (e) => {
-    setMenuOpen(false);
-    if (window.location.pathname === "/") {
-      e.preventDefault();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      window.history.replaceState(null, "", "/");
-    }
-  };
-
   return (
     <nav className={`navbar ${visible ? "" : "navbar--hidden"}`}>
       <div className="d-flex align-items-center justify-content-between gap-3 w-100">
-        <a href="/" className="d-flex flex-shrink-0" onClick={handleHomeClick} aria-label="Home">
+        <Link to="/" className="d-flex flex-shrink-0" onClick={() => setMenuOpen(false)} aria-label="Home">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 230" width="50" height="45" fill="none">
             <defs>
               <linearGradient id="left" x1="25" y1="210" x2="100" y2="35" gradientUnits="userSpaceOnUse">
@@ -106,19 +113,15 @@ const Navbar = () => {
               <path d="M160 185 L222 45" stroke="url(#innerR)" />
             </g>
           </svg>
-        </a>
+        </Link>
 
         <ul className="nav flex-nowrap d-none d-lg-flex flex-grow-1 justify-content-center gap-4">
           {navLinks.map((link) => (
             <li key={link.label}>
-              <a
-                href={link.href}
-                className="nav-link d-flex align-items-center gap-2"
-                onClick={link.isHome ? handleHomeClick : undefined}
-              >
+              <AppLink to={link.href} className="nav-link d-flex align-items-center gap-2">
                 <i className={link.icon} aria-hidden="true"></i>
                 {link.label}
-              </a>
+              </AppLink>
             </li>
           ))}
         </ul>
@@ -152,28 +155,28 @@ const Navbar = () => {
             >
               {navLinks.map((link) => (
                 <li key={link.label} className="d-lg-none">
-                  <a
-                    href={link.href}
+                  <AppLink
+                    to={link.href}
                     className="dropdown-item d-flex align-items-center gap-2"
-                    onClick={link.isHome ? handleHomeClick : () => setMenuOpen(false)}
+                    onClick={() => setMenuOpen(false)}
                   >
                     <i className={link.icon} aria-hidden="true"></i>
                     {link.label}
-                  </a>
+                  </AppLink>
                 </li>
               ))}
               <li className="d-lg-none"><hr className="dropdown-divider" /></li>
 
               {menuPages.map((page) => (
                 <li key={page.href}>
-                  <a
-                    href={page.href}
+                  <AppLink
+                    to={page.href}
                     className="dropdown-item d-flex align-items-center gap-2"
                     onClick={() => setMenuOpen(false)}
                   >
                     <i className={page.icon} aria-hidden="true"></i>
                     {page.label}
-                  </a>
+                  </AppLink>
                 </li>
               ))}
             </ul>

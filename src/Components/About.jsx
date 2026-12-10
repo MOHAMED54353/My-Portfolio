@@ -302,7 +302,7 @@ const About = () => {
 
           <div className="about-button-container">
             <button className="about-btn">
-              <a href="#Skill" style={{ color: "white", textDecoration: "none" }}>
+              <a href="/skill" style={{ color: "white", textDecoration: "none" }}>
                 View My Skills →
               </a>
             </button>

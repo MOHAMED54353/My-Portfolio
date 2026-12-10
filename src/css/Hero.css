@@ -1,6 +1,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap');
 
 :root {
+    --primary: #0285f7;
+    --primary-rgb: 2, 133, 247;
     --hd-bg: #f8f7ff;
     --hd-glow-l: rgba(130, 100, 230, 0.13);
     --hd-glow-r: rgba(100, 80, 200, 0.10);
