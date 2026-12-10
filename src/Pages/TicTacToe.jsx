@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import "../css/Arcade.css";
 import "../css/TicTacToe.css";
 
@@ -89,74 +90,71 @@ const TicTacToe = () => {
         : ["Player X", "Player O", "Draws"];
     const values = [scores.X, scores.O, scores.draw];
 
+    const modes = [
+        { key: "cpu", label: "vs Computer" },
+        { key: "two", label: "2 Players" },
+    ];
+
     return (
-        <main className="arcade">
-            <div className="arcade-inner">
-                <header className="arcade-header mb-5">
-                    <p className="arcade-eyebrow">Arcade</p>
-                    <h1 className="arcade-title">
+        <main className="arcade position-relative min-vh-100 overflow-hidden px-3 pb-5">
+            <div className="arcade-inner container position-relative z-1">
+                <header className="arcade-header text-center mb-5">
+                    <p className="arcade-eyebrow arcade-muted text-uppercase fw-semibold mb-4">Arcade</p>
+                    <h1 className="arcade-title mb-3">
                         Tic Tac <span className="arcade-accent">Toe</span>
                     </h1>
-                    <p className="arcade-sub">
-                        الفوز بثلاثة رموز متتالية! العب ضد صديقك أو واجه الكمبيوتر، لكن خلي بالك… مستوى الكمبيوتر مستحيل تقريبًا تهزمه! 😈
+                    <p className="arcade-sub arcade-muted mx-auto mb-4" dir="rtl">
+                        الفوز بثلاثة رموز متتالية! العب ضد صديقك أو واجه الكمبيوتر، لكن خلي بالك… الكمبيوتر مش سهل!
                     </p>
-                    <div className="arcade-actions">
-                        <a href="/arcade" className="arcade-back">
-                            <span aria-hidden="true">←</span>
-                            Back to Arcade
-                        </a>
-                    </div>
+                    <Link to="/arcade" className="btn arcade-btn rounded-pill fw-semibold px-4 py-3">
+                        <span aria-hidden="true">←</span> Back to Arcade
+                    </Link>
                 </header>
 
-                <div className="arcade-card mx-auto w-100" style={{ maxWidth: 420 }}>
+                <div className="arcade-card ttt-card p-4 rounded-4 mx-auto">
                     <div className="d-flex justify-content-center gap-2 mb-4">
-                        <button
-                            type="button"
-                            className={`ttt-mode ${cpu ? "is-active" : ""}`}
-                            onClick={() => changeMode("cpu")}
-                        >
-                            vs Computer
-                        </button>
-                        <button
-                            type="button"
-                            className={`ttt-mode ${!cpu ? "is-active" : ""}`}
-                            onClick={() => changeMode("two")}
-                        >
-                            2 Players
-                        </button>
+                        {modes.map((m) => (
+                            <button
+                                key={m.key}
+                                type="button"
+                                className={`btn ttt-mode rounded-pill btn-sm px-3 py-2 fw-semibold ${mode === m.key ? "active" : ""}`}
+                                onClick={() => changeMode(m.key)}
+                            >
+                                {m.label}
+                            </button>
+                        ))}
                     </div>
 
                     <div className="d-flex justify-content-around text-center mb-3">
                         {labels.map((label, i) => (
                             <div key={label}>
-                                <div className="small opacity-75">{label}</div>
+                                <div className="small arcade-muted">{label}</div>
                                 <div className="fs-4 fw-bold">{values[i]}</div>
                             </div>
                         ))}
                     </div>
 
-                    <p className="ttt-status text-center fw-bold fs-5 mb-3">{status}</p>
+                    <p className="text-center fw-bold fs-5 mb-3">{status}</p>
 
-                    <div className="d-grid gap-2 ttt-board">
+                    <div className="row row-cols-3 g-2">
                         {board.map((cell, i) => (
-                            <button
-                                key={i}
-                                type="button"
-                                className={`ttt-cell ${cell ? cell.toLowerCase() : ""} ${result?.line.includes(i) ? "is-win" : ""}
-                                    }`}
-                                onClick={() => play(i)}
-                                disabled={Boolean(cell) || gameOver || cpuTurn}
-                                aria-label={`Cell ${i + 1}${cell ? `, ${cell}` : ""}`}
-                            >
-                                {cell}
-                            </button>
+                            <div className="col" key={i}>
+                                <button
+                                    type="button"
+                                    className={`ttt-cell ratio ratio-1x1 rounded-4 ${cell === "X" ? "x" : ""} ${result?.line.includes(i) ? "is-win" : ""}`}
+                                    onClick={() => play(i)}
+                                    disabled={Boolean(cell) || gameOver || cpuTurn}
+                                    aria-label={`Cell ${i + 1}${cell ? `, ${cell}` : ""}`}
+                                >
+                                    <span className="d-flex align-items-center justify-content-center">{cell}</span>
+                                </button>
+                            </div>
                         ))}
                     </div>
 
-                    <div className="d-flex justify-content-center mt-4">
-                        <button type="button" className="arcade-btn" onClick={reset}>
-                            Restart
-                            <span className="arcade-arrow" aria-hidden="true">↻</span>
+                    <div className="text-center mt-4">
+                        <button type="button" className="btn arcade-btn rounded-pill fw-semibold px-4 py-2" onClick={reset}>
+                            Restart <span aria-hidden="true">↻</span>
                         </button>
                     </div>
                 </div>

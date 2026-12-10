@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import { Link } from "react-router-dom";
 import "../css/Arcade.css";
 import "../css/JsonFormatter.css";
 
@@ -8,6 +9,19 @@ const FORMATS = [
     { key: "tab", label: "Tab", space: "\t" },
     { key: "min", label: "Minify", space: 0 },
 ];
+
+const SAMPLE = JSON.stringify(
+    {
+        name: "Muhammed El-Sayed",
+        role: "Front-End Engineer",
+        age: 22,
+        location: "Egypt",
+        skills: ["React", "JavaScript"],
+        available: true,
+    },
+    null,
+    2
+);
 
 const describeError = (text, err) => {
     const match = err.message.match(/position (\d+)/);
@@ -20,18 +34,11 @@ const describeError = (text, err) => {
     return `${message} (line ${line}, column ${column})`;
 };
 
-
 const JsonFormatter = () => {
     const [format, setFormat] = useState(FORMATS[0]);
     const [copied, setCopied] = useState(false);
-    const [input, setInput] = useState(`{
-        "name": "Muhammed El-Sayed",
-            "role": "Front-End Engineer",
-            "age": 22,
-        "location": "Egypt",
-    "skills": ["React", "JavaScript"],
-        "available": true
-        }`);
+    const [input, setInput] = useState(SAMPLE);
+
     const { output, error } = useMemo(() => {
         if (!input.trim()) return { output: "", error: null };
         try {
@@ -55,31 +62,26 @@ const JsonFormatter = () => {
     };
 
     return (
-        <main className="arcade">
-            <div className="arcade-inner">
-                <header className="arcade-header mb-5">
-                    <p className="arcade-eyebrow">Arcade</p>
-                    <h1 className="arcade-title">
+        <main className="arcade position-relative min-vh-100 overflow-hidden px-3 pb-5">
+            <div className="arcade-inner container position-relative z-1">
+                <header className="arcade-header text-center mb-5">
+                    <p className="arcade-eyebrow arcade-muted text-uppercase fw-semibold mb-4">Arcade</p>
+                    <h1 className="arcade-title mb-3">
                         JSON <span className="arcade-accent">Formatter</span>
                     </h1>
-                    <p className="arcade-sub">
+                    <p className="arcade-sub arcade-muted mx-auto mb-4">
                         Format, validate, and minify JSON on the fly.
                     </p>
-                    <div className="arcade-actions">
-                        <a href="/arcade" className="arcade-back">
-                            <span aria-hidden="true">←</span>
-                            Back to Arcade
-                        </a>
-                    </div>
+                    <Link to="/arcade" className="btn arcade-btn rounded-pill fw-semibold px-4 py-3">
+                        <span aria-hidden="true">←</span> Back to Arcade
+                    </Link>
                 </header>
 
-                <div className="arcade-card">
+                <div className="arcade-card p-4 rounded-4">
                     <select
-                        className="form-select form-select-sm json-select w-auto mb-3"
+                        className="form-select form-select-sm json-select w-auto rounded-pill mb-3"
                         value={format.key}
-                        onChange={(e) =>
-                            setFormat(FORMATS.find((f) => f.key === e.target.value))
-                        }
+                        onChange={(e) => setFormat(FORMATS.find((f) => f.key === e.target.value))}
                         aria-label="Output format"
                     >
                         {FORMATS.map((f) => (
@@ -89,11 +91,13 @@ const JsonFormatter = () => {
 
                     <div className="row g-3">
                         <div className="col-lg-6">
-                            <div className="json-head d-flex justify-content-between align-items-center">
-                                <label className="json-label" htmlFor="json-input">Input</label>
+                            <div className="d-flex justify-content-between align-items-center mb-2">
+                                <label className="json-label small fw-bold text-uppercase" htmlFor="json-input">
+                                    Input
+                                </label>
                                 <button
                                     type="button"
-                                    className="json-link"
+                                    className="btn btn-link btn-sm json-link p-0 fw-semibold text-decoration-none"
                                     onClick={() => setInput("")}
                                     disabled={!input}
                                 >
@@ -102,7 +106,7 @@ const JsonFormatter = () => {
                             </div>
                             <textarea
                                 id="json-input"
-                                className="form-control json-box"
+                                className="form-control json-box rounded-4"
                                 value={input}
                                 onChange={(e) => setInput(e.target.value)}
                                 placeholder='{"hello": "world"}'
@@ -111,11 +115,13 @@ const JsonFormatter = () => {
                         </div>
 
                         <div className="col-lg-6">
-                            <div className="json-head d-flex justify-content-between align-items-center">
-                                <label className="json-label" htmlFor="json-output">Output</label>
+                            <div className="d-flex justify-content-between align-items-center mb-2">
+                                <label className="json-label small fw-bold text-uppercase" htmlFor="json-output">
+                                    Output
+                                </label>
                                 <button
                                     type="button"
-                                    className="json-link"
+                                    className="btn btn-link btn-sm json-link p-0 fw-semibold text-decoration-none"
                                     onClick={handleCopy}
                                     disabled={!output}
                                 >
@@ -124,7 +130,7 @@ const JsonFormatter = () => {
                             </div>
                             <textarea
                                 id="json-output"
-                                className="form-control json-box"
+                                className="form-control json-box rounded-4"
                                 value={output}
                                 readOnly
                                 spellCheck={false}
@@ -138,7 +144,7 @@ const JsonFormatter = () => {
                         ) : input.trim() ? (
                             <span className="text-success">✓ Valid JSON</span>
                         ) : (
-                            <span className="opacity-75">Paste some JSON to get started</span>
+                            <span className="arcade-muted">Paste some JSON to get started</span>
                         )}
                     </p>
                 </div>
