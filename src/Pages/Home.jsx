@@ -84,7 +84,7 @@ const Home = () => {
                 <span className="typed-cursor">|</span>
               </p>
 
-              <p className="hero-description mb-4 mx-auto mx-lg-0">
+              <p className="hero-description mb-4 mx-auto text-start mx-lg-0">
                 I'm a Software Engineer focused on building modern, responsive
                 web applications with React and JavaScript. I enjoy creating
                 intuitive user experiences, solving problems, and turning ideas
