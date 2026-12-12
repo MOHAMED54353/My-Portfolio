@@ -4,7 +4,7 @@ import "../css/nav.css";
 
 const navLinks = [
   { label: "Home", href: "/", icon: "fa-solid fa-house" },
-  { label: "About", href: "/#about", icon: "fa-regular fa-circle-user" },
+  { label: "About", href: "/about", icon: "fa-regular fa-circle-user" },
   { label: "Skills", href: "/skill", icon: "fa-solid fa-border-all" },
   { label: "Projects", href: "/#projects", icon: "fa-regular fa-folder-open" },
   { label: "Contact", href: "/#contact", icon: "fa-regular fa-envelope" },

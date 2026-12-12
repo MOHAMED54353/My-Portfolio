@@ -1,10 +1,9 @@
 import React, { useEffect } from "react";
 import Hero from "../Components/Hero";
 import Contact from "../Components/Contact";
-import About from "../Components/About";
+import About from "./About";
 import Projects from "../Components/Projects";
 import Scroll from "../Components/Scroll";
-import Technical from "../Components/Technical";
 import Marquee from "../Components/Marquee";
 import "../css/Home.css";
 
@@ -131,8 +130,7 @@ const Home = () => {
         </div>
       </section>
 
-      <About />
-      <Technical />
+      {/* <About /> */}
       <Projects />
       <Marquee />
       <Contact />

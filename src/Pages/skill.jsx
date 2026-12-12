@@ -74,7 +74,7 @@ const Skills = () => {
                 <div className="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
                     {filtered.map((skill) => (
                         <div className="col" key={skill.name}>
-                            <div className="skill-wrapper h-100">
+                            <div className="skill-wrapper h-100" style={{ "--c": skill.color }}>
                                 <div className="card skill-card h-100">
                                     <div className="card-body p-4">
                                         <div className="d-flex align-items-center gap-3 mb-4">
