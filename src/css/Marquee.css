@@ -1,23 +1,32 @@
 .marquee {
-    position: relative;
-    overflow: hidden;
+    --accent: #0285f7;
+    --accent-rgb: 2, 133, 247;
+    --heading: #0f172a;
+    --bg: rgba(2, 133, 247, 0.05);
+    --line: rgba(2, 133, 247, 0.14);
     padding: 1.6rem 0;
-    margin: 2rem 0 .5rem 0;
-    background: var(--hd-card-bg, rgba(110, 80, 200, 0.05));
-    border-top: 1px solid var(--hd-card-border, rgba(110, 80, 200, 0.12));
-    border-bottom: 1px solid var(--hd-card-border, rgba(110, 80, 200, 0.12));
+    margin: 2rem 0 0.5rem 0;
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
     font-family: "Inter", sans-serif;
-    transition: all 0.45s ease, border-color 0.45s ease;
+    transition: all 0.45s ease;
     -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
     mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
     transform: rotate(4deg);
 }
 
+body.dark-mode .marquee {
+    --accent: #60b4ff;
+    --accent-rgb: 96, 180, 255;
+    --heading: #fff;
+    --bg: rgba(255, 255, 255, 0.025);
+    --line: rgba(255, 255, 255, 0.06);
+}
+
 .marquee-track {
-    display: flex;
     width: max-content;
-    animation: marquee-scroll 40s linear infinite;
-    animation-direction: reverse;
+    animation: marquee-scroll 40s linear infinite reverse;
 }
 
 .marquee:hover .marquee-track {
@@ -25,11 +34,8 @@
 }
 
 .marquee-item {
-    display: flex;
-    align-items: center;
     gap: 2rem;
     padding-right: 2rem;
-    white-space: nowrap;
 }
 
 .marquee-text {
@@ -37,23 +43,23 @@
     font-weight: 900;
     letter-spacing: -0.03em;
     line-height: 1.1;
-    color: var(--hd-heading, #0f0a1e);
+    color: var(--heading);
     transition: color 0.3s ease;
 }
 
 .marquee-item.outline .marquee-text {
     color: transparent;
-    -webkit-text-stroke: 1.5px var(--hd-heading, #0f0a1e);
+    -webkit-text-stroke: 1.5px var(--heading);
 }
 
 .marquee-item:hover .marquee-text {
-    color: var(--hd-accent, #7c3aed);
-    -webkit-text-stroke-color: var(--hd-accent, #7c3aed);
+    color: var(--accent);
+    -webkit-text-stroke-color: var(--accent);
 }
 
 .marquee-star {
     font-size: clamp(1rem, 2.5vw, 1.6rem);
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #38a4ff 0%, #0b63c4 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -72,7 +78,7 @@
 @media (max-width: 768px) {
     .marquee {
         padding: 1.1rem 0;
-        transform: rotate(0deg);
+        transform: none;
     }
 
     .marquee-item {
@@ -82,7 +88,6 @@
 
     .marquee-track {
         animation-duration: 22s;
-        animation: marquee-scroll 40s linear infinite;
     }
 }
 

@@ -76,14 +76,12 @@ const Home = () => {
             <span className="typed-text" id="typed"></span>
             <span className="typed-cursor">|</span>
           </p>
-          <p className="hero-description">
-            Welcome to my personal portfolio! Here, you'll find my Front-End
-            projects, along with a showcase of my skills and information about
-            me. I'm passionate about building modern, responsive, and
-            user-friendly web interfaces that not only look great but also
-            provide a seamless user experience. I continuously strive to improve
-            my skills and expertise in React, JavaScript, and web development to
-            deliver innovative and high-quality projects.
+          <p className="hero-description ">
+          I'm a Software Engineer focused on building
+          modern, responsive web applications with React and JavaScript. I enjoy
+          creating intuitive user experiences, solving problems, and turning
+          ideas into functional digital solutions while continuously exploring
+          new technologies.
           </p>
           <div className="hero-buttons">
             <button
