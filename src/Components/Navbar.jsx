@@ -86,26 +86,30 @@ const Navbar = () => {
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 230" width="50" height="45" fill="none">
             <defs>
               <linearGradient id="left" x1="25" y1="210" x2="100" y2="35" gradientUnits="userSpaceOnUse">
-                <stop stopColor="#6C79F2" />
-                <stop offset=".55" stopColor="#6A3EDE" />
-                <stop offset="1" stopColor="#6116DA" />
+                <stop stopColor="#60A5FA" />
+                <stop offset=".55" stopColor="#3B82F6" />
+                <stop offset="1" stopColor="#1D4ED8" />
               </linearGradient>
+
               <linearGradient id="innerL" x1="95" y1="35" x2="160" y2="210" gradientUnits="userSpaceOnUse">
-                <stop stopColor="#530FD1" />
-                <stop offset=".5" stopColor="#440DC1" />
-                <stop offset="1" stopColor="#6845E7" />
+                <stop stopColor="#1E40AF" />
+                <stop offset=".5" stopColor="#1D4ED8" />
+                <stop offset="1" stopColor="#2563EB" />
               </linearGradient>
+
               <linearGradient id="innerR" x1="160" y1="210" x2="225" y2="35" gradientUnits="userSpaceOnUse">
-                <stop stopColor="#6845E7" />
-                <stop offset=".55" stopColor="#7622E5" />
-                <stop offset="1" stopColor="#A95DF2" />
+                <stop stopColor="#2563EB" />
+                <stop offset=".55" stopColor="#3B82F6" />
+                <stop offset="1" stopColor="#60A5FA" />
               </linearGradient>
+
               <linearGradient id="right" x1="225" y1="35" x2="285" y2="210" gradientUnits="userSpaceOnUse">
-                <stop stopColor="#9A4DF0" />
-                <stop offset=".45" stopColor="#6D13DC" />
-                <stop offset="1" stopColor="#6308DF" />
+                <stop stopColor="#60A5FA" />
+                <stop offset=".45" stopColor="#3B82F6" />
+                <stop offset="1" stopColor="#1D4ED8" />
               </linearGradient>
             </defs>
+
             <g strokeWidth="62" strokeLinecap="round">
               <path d="M98 45 L160 185" stroke="url(#innerL)" />
               <path d="M222 45 L284 185" stroke="url(#right)" />

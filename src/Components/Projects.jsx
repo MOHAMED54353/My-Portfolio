@@ -186,9 +186,9 @@ const projects = [
 
 const FILTERS = [
     { key: "all", label: "All Projects" },
-    { key: "freelance", label: "Freelance Projects" },
     { key: "react", label: "React Apps" },
-    { key: "personal", label: "Personal  & Experiments" },
+    { key: "freelance", label: "Freelance Projects" },
+    { key: "personal", label: "Personal & Experiments" },
 ];
 
 const MAX_CARD_TAGS = 3;
@@ -198,10 +198,13 @@ const STATUS = {
     "in-progress": { label: "In Progress", icon: <FiClock /> },
 };
 
+const ICON_BTN = "icon-btn d-inline-flex align-items-center justify-content-center flex-shrink-0 text-decoration-none";
+const MODAL_BTN = "pj-btn d-inline-flex align-items-center text-decoration-none";
+
 const StatusBadge = ({ status, inline }) => {
     const key = STATUS[status] ? status : "in-progress";
     return (
-        <span className={`status-badge ${key}${inline ? " inline" : ""}`}>
+        <span className={`status-badge d-inline-flex align-items-center text-nowrap ${key}${inline ? " inline" : ""}`}>
             {STATUS[key].icon} {STATUS[key].label}
         </span>
     );
@@ -210,7 +213,7 @@ const StatusBadge = ({ status, inline }) => {
 const IconButton = ({ href, label, children }) =>
     href ? (
         <a
-            className="icon-btn"
+            className={ICON_BTN}
             href={href}
             target="_blank"
             rel="noreferrer"
@@ -220,7 +223,7 @@ const IconButton = ({ href, label, children }) =>
             {children}
         </a>
     ) : (
-        <span className="icon-btn disabled" aria-disabled="true" title={`${label} (not available)`}>
+        <span className={`${ICON_BTN} disabled`} aria-disabled="true" title={`${label} (not available)`}>
             {children}
         </span>
     );
@@ -228,7 +231,7 @@ const IconButton = ({ href, label, children }) =>
 const ModalButton = ({ href, primary, icon, children, disabledText }) =>
     href ? (
         <a
-            className={`pj-btn${primary ? " primary" : ""}`}
+            className={`${MODAL_BTN}${primary ? " primary" : ""}`}
             href={href}
             target="_blank"
             rel="noreferrer"
@@ -236,7 +239,7 @@ const ModalButton = ({ href, primary, icon, children, disabledText }) =>
             {icon} {children}
         </a>
     ) : (
-        <span className="pj-btn disabled" aria-disabled="true">
+        <span className={`${MODAL_BTN} disabled`} aria-disabled="true">
             {icon} {disabledText || children}
         </span>
     );
@@ -291,41 +294,37 @@ const Projects = () => {
         : [];
 
     return (
-        <section className="projects-section">
-            <div className="projects-top animate-on-scroll" id="projects">
+        <section className="projects-section mx-auto">
+            <div className="projects-top text-center mb-5 animate-on-scroll" id="projects">
                 <span>Projects</span>
                 <h2>Featured Work</h2>
             </div>
 
-            <ul
-                className="nav nav-pills justify-content-center flex-wrap gap-2 projects-filters"
-                role="tablist"
-            >
+            <div className="d-flex flex-wrap justify-content-center gap-2 mb-5" role="group" aria-label="Filter projects">
                 {FILTERS.map((f) => (
-                    <li className="nav-item" key={f.key} role="presentation">
-                        <button
-                            type="button"
-                            role="tab"
-                            aria-selected={filter === f.key}
-                            className={`nav-link${filter === f.key ? " active" : ""}`}
-                            onClick={() => setFilter(f.key)}
-                        >
-                            {f.label}
-                        </button>
-                    </li>
+                    <button
+                        key={f.key}
+                        type="button"
+                        aria-pressed={filter === f.key}
+                        className={`btn pj-filter rounded-pill fw-semibold px-4 py-2${filter === f.key ? " active" : ""}`}
+                        onClick={() => setFilter(f.key)}
+                    >
+                        {f.label}
+                    </button>
                 ))}
-            </ul>
+            </div>
 
             <div className="projects-grid">
                 {visibleProjects.map((p, i) => (
                     <article
                         key={p.title}
-                        className="project-card animate-on-scroll"
+                        className="project-card d-flex flex-column position-relative overflow-hidden animate-on-scroll"
                         style={{ transitionDelay: `${(i % 2) * 0.1}s` }}
                     >
-                        <div className="card-image">
+                        <div className="card-image position-relative overflow-hidden">
                             <StatusBadge status={p.status} />
                             <img
+                                className="d-block w-100 h-100"
                                 src={encodeURI(p.img)}
                                 alt={p.title}
                                 loading="lazy"
@@ -333,12 +332,12 @@ const Projects = () => {
                             />
                         </div>
 
-                        <div className="project-body">
+                        <div className="project-body d-flex flex-column flex-grow-1">
                             <h3>{p.title}</h3>
                             <p className="card-desc">{p.desc}</p>
 
                             {p.tech.length > 0 && (
-                                <ul className="tech-list card-tags">
+                                <ul className="list-unstyled d-flex flex-nowrap overflow-hidden gap-2 mt-3 mb-0">
                                     {p.tech.slice(0, MAX_CARD_TAGS).map((t) => (
                                         <li key={t} className="tech-tag">{t}</li>
                                     ))}
@@ -348,10 +347,10 @@ const Projects = () => {
                                 </ul>
                             )}
 
-                            <div className="card-actions">
+                            <div className="card-actions d-flex mt-auto">
                                 <button
                                     type="button"
-                                    className="details-btn"
+                                    className="details-btn d-inline-flex align-items-center justify-content-center flex-grow-1"
                                     onClick={() => openDetails(p)}
                                 >
                                     <FiEye /> View Details
@@ -370,7 +369,10 @@ const Projects = () => {
 
             {selected &&
                 createPortal(
-                    <div className="pj-backdrop" onClick={() => setSelected(null)}>
+                    <div
+                        className="pj-backdrop d-flex align-items-center justify-content-center"
+                        onClick={() => setSelected(null)}
+                    >
                         <div
                             className="pj-modal"
                             role="dialog"
@@ -378,11 +380,11 @@ const Projects = () => {
                             aria-label={selected.title}
                             onClick={(e) => e.stopPropagation()}
                         >
-                            <div className="pj-head">
+                            <div className="pj-head d-flex align-items-center justify-content-between">
                                 <h3>{selected.title}</h3>
                                 <button
                                     type="button"
-                                    className="pj-close"
+                                    className="pj-close d-inline-flex align-items-center justify-content-center flex-shrink-0"
                                     onClick={() => setSelected(null)}
                                     aria-label="Close"
                                     autoFocus
@@ -392,14 +394,14 @@ const Projects = () => {
                             </div>
 
                             <div className="pj-grid">
-                                <div className="pj-gallery">
+                                <div className="pj-gallery d-flex flex-column">
                                     <img
-                                        className="pj-main-img"
+                                        className="pj-main-img d-block w-100"
                                         src={encodeURI(gallery[activeImg] || selected.img)}
                                         alt={selected.title}
                                     />
                                     {gallery.length > 1 && (
-                                        <div className="pj-thumbs">
+                                        <div className="pj-thumbs d-flex flex-wrap">
                                             {gallery.map((src, idx) => (
                                                 <button
                                                     key={src}
@@ -408,7 +410,7 @@ const Projects = () => {
                                                     onClick={() => setActiveImg(idx)}
                                                     aria-label={`Screenshot ${idx + 1}`}
                                                 >
-                                                    <img src={encodeURI(src)} alt="" />
+                                                    <img className="d-block w-100" src={encodeURI(src)} alt="" />
                                                 </button>
                                             ))}
                                         </div>
@@ -420,7 +422,7 @@ const Projects = () => {
 
                                     <hr />
                                     <div className="pj-row pj-status-row">
-                                        <span className="pj-label">
+                                        <span className="pj-label d-inline-flex align-items-center">
                                             <FiActivity /> Status:
                                         </span>
                                         <StatusBadge status={selected.status} inline />
@@ -430,10 +432,10 @@ const Projects = () => {
                                         <>
                                             <hr />
                                             <div className="pj-row">
-                                                <span className="pj-label">
+                                                <span className="pj-label d-inline-flex align-items-center">
                                                     <FiTag /> Tags:
                                                 </span>
-                                                <ul className="tech-list">
+                                                <ul className="list-unstyled d-flex flex-wrap gap-2 mb-0">
                                                     {selected.tech.map((t) => (
                                                         <li key={t} className="tech-tag">{t}</li>
                                                     ))}
@@ -443,7 +445,7 @@ const Projects = () => {
                                     )}
 
                                     <hr />
-                                    <div className="pj-buttons">
+                                    <div className="pj-buttons d-flex flex-wrap">
                                         <ModalButton
                                             href={selected.link}
                                             primary
